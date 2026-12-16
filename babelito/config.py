@@ -9,6 +9,7 @@ DEFAULT_PORT = 8765
 # Idiomas origen soportados por Babelito -> código Whisper y nombre visible
 SUPPORTED_LANGUAGES: Dict[str, str] = {
     "auto": "Automático",
+    "es": "Español",
     "en": "Inglés",
     "de": "Alemán",
     "zh": "Chino",
@@ -67,6 +68,8 @@ class BabelitoConfig:
         cleaned = lang.strip().lower()
         if cleaned in ("zh-cn", "zh-tw", "chinese", "chino"):
             return "zh"
+        if cleaned in ("spanish", "español", "espanol"):
+            return "es"
         if cleaned in ("english", "inglés", "ingles"):
             return "en"
         if cleaned in ("german", "alemán", "aleman"):

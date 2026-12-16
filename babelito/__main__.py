@@ -55,7 +55,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--language",
         default="auto",
         choices=list(SUPPORTED_LANGUAGES.keys()),
-        help="Idioma origen por defecto (auto, en, de, zh, ja, fr).",
+        help="Idioma origen por defecto (auto, es, en, de, zh, ja, fr).",
     )
     parser.add_argument(
         "--no-overlay",

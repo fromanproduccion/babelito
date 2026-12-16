@@ -5,12 +5,13 @@ from babelito.config import BabelitoConfig, SUPPORTED_LANGUAGES
 
 
 def test_supported_languages_contains_required_five():
-    for code in ("auto", "en", "de", "zh", "ja", "fr"):
+    for code in ("auto", "es", "en", "de", "zh", "ja", "fr"):
         assert code in SUPPORTED_LANGUAGES
 
 
 def test_normalize_language_aliases():
     cfg = BabelitoConfig()
+    assert cfg.normalize_language("Español") == "es"
     assert cfg.normalize_language("Inglés") == "en"
     assert cfg.normalize_language("alemán") == "de"
     assert cfg.normalize_language("zh-CN") == "zh"

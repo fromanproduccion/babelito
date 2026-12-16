@@ -16,11 +16,12 @@ local last_uri = ""
 
 local LANGUAGES = {
     { id = 1, code = "auto", label = "Automático (detectar idioma)" },
-    { id = 2, code = "en",   label = "Inglés → Español" },
-    { id = 3, code = "de",   label = "Alemán → Español" },
-    { id = 4, code = "zh",   label = "Chino → Español" },
-    { id = 5, code = "ja",   label = "Japonés → Español" },
-    { id = 6, code = "fr",   label = "Francés → Español" },
+    { id = 2, code = "es",   label = "Español → Español (Transcribir)" },
+    { id = 3, code = "en",   label = "Inglés → Español" },
+    { id = 4, code = "de",   label = "Alemán → Español" },
+    { id = 5, code = "zh",   label = "Chino → Español" },
+    { id = 6, code = "ja",   label = "Japonés → Español" },
+    { id = 7, code = "fr",   label = "Francés → Español" },
 }
 
 local MODELS = {
