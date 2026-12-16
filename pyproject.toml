@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "babelito"
+version = "1.0.0"
+description = "Subtítulos en tiempo real en español para VLC Player (inglés, alemán, chino, japonés y francés)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "fromanproduccion"}
+]
+keywords = ["vlc", "subtitles", "whisper", "translation", "spanish", "real-time", "babelito"]
+dependencies = [
+    "faster-whisper>=1.0.3",
+    "deep-translator>=1.11.4",
+    "numpy>=1.24.0",
+    "av>=12.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+babelito = "babelito.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["babelito*"]
