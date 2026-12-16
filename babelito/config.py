@@ -52,7 +52,7 @@ class BabelitoConfig:
     compute_type: str = "auto"  # "auto", "float16", "int8"
     source_language: str = "auto"
     target_language: str = TARGET_LANGUAGE
-    chunk_duration_sec: float = 8.0
+    chunk_duration_sec: float = 5.0
     lookahead_sec: float = 24.0
     save_srt: bool = True
     bilingual: bool = False
