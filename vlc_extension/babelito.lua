@@ -141,10 +141,60 @@ local function set_status(msg)
     end
 end
 
+local function sleep_seconds(sec)
+    local t0 = os.clock()
+    while os.clock() - t0 < sec do end
+end
+
+local function try_launch_babelito_exe()
+    local local_appdata = os.getenv("LOCALAPPDATA")
+    local exe_paths = {}
+    if local_appdata and local_appdata ~= "" then
+        table.insert(exe_paths, local_appdata .. "\\Babelito\\Babelito.exe")
+    end
+    local prog_files = os.getenv("ProgramFiles")
+    if prog_files and prog_files ~= "" then
+        table.insert(exe_paths, prog_files .. "\\Babelito\\Babelito.exe")
+    end
+
+    for _, exe in ipairs(exe_paths) do
+        local f = io.open(exe, "rb")
+        if f then
+            f:close()
+            os.execute('start "" "' .. exe .. '"')
+            return true
+        end
+    end
+    return false
+end
+
+local function ensure_engine_running()
+    local ok = http_request("GET", "/api/health", nil)
+    if ok then
+        return true
+    end
+    if try_launch_babelito_exe() then
+        set_status("Iniciando motor Babelito...")
+        for _ = 1, 10 do
+            sleep_seconds(0.5)
+            local ready = http_request("GET", "/api/health", nil)
+            if ready then
+                return true
+            end
+        end
+    end
+    return false
+end
+
 function on_start_click()
     local uri, time_sec, paused = get_vlc_state()
     if not uri or uri == "" then
         set_status("Abrí y reproducí un video en VLC antes de iniciar Babelito.")
+        return
+    end
+
+    if not ensure_engine_running() then
+        set_status("Motor no detectado. Instalá Babelito-Setup.exe o ejecutá Babelito.exe.")
         return
     end
 
@@ -225,11 +275,10 @@ function activate()
 
     status_label = dlg:add_label("Verificando conexión con Babelito...", 1, 5, 3, 1)
 
-    local ok = http_request("GET", "/api/health", nil)
-    if ok then
+    if ensure_engine_running() then
         set_status("Conectado al motor Babelito. Pulsá '▶ Iniciar subtítulos'.")
     else
-        set_status("Motor no detectado. Ejecutá start_babelito.bat y luego pulsá '▶ Iniciar'.")
+        set_status("Motor no detectado. Ejecutá Babelito-Setup.exe o start_babelito.bat.")
     end
 end
 

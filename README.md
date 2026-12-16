@@ -30,7 +30,17 @@ Babelito escucha el audio del video que estás viendo en VLC, lo transcribe loca
 
 ---
 
-## 🚀 Instalación rápida en Windows (1 clic)
+## 🚀 Instalación rápida en Windows (sin Python)
+
+1. Descargá **`Babelito-Setup.exe`** desde la sección de [**Releases**](https://github.com/fromanproduccion/babelito/releases/latest).
+2. Hacé doble clic en **`Babelito-Setup.exe`**:
+   - Instala el motor `Babelito.exe` (todo incluido, **no necesitás instalar Python ni `ffmpeg`**).
+   - Copia automáticamente la extensión `babelito.lua` dentro de VLC Player.
+3. Abrí cualquier video en **VLC Player** → **`Ver` → `Babelito`** → **`▶ Iniciar subtítulos`** (la extensión arranca el motor automáticamente).
+
+---
+
+### Instalación desde código fuente (opcional, para desarrolladores)
 
 ### Requisitos previos
 - [VLC Media Player](https://www.videolan.org/vlc/) (versión 3.x)

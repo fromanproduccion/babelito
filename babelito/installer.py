@@ -27,12 +27,21 @@ def get_vlc_extensions_dir() -> Path:
 
 
 def find_lua_source() -> Path:
-    """Localiza el archivo `babelito.lua` dentro del repositorio."""
+    """Localiza el archivo `babelito.lua` dentro del repositorio o del bundle PyInstaller."""
+    candidates = []
+    if getattr(sys, "frozen", False):
+        meipass = getattr(sys, "_MEIPASS", None)
+        if meipass:
+            candidates.append(Path(meipass) / "vlc_extension" / "babelito.lua")
+        candidates.append(Path(sys.executable).resolve().parent / "vlc_extension" / "babelito.lua")
+
     repo_root = Path(__file__).resolve().parent.parent
-    candidate = repo_root / "vlc_extension" / "babelito.lua"
-    if candidate.exists():
-        return candidate
-    raise FileNotFoundError(f"No se encontró babelito.lua en {candidate}")
+    candidates.append(repo_root / "vlc_extension" / "babelito.lua")
+
+    for candidate in candidates:
+        if candidate.exists():
+            return candidate
+    raise FileNotFoundError(f"No se encontró babelito.lua en: {candidates}")
 
 
 def install_vlc_extension(target_dir: Path | None = None) -> Path:

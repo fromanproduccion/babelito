@@ -131,7 +131,12 @@ def main(argv: list[str] | None = None) -> int:
         engine.stop_session()
         server.stop()
 
-    server.start()
+    try:
+        server.start()
+    except OSError:
+        # Si ya hay una instancia de Babelito escuchando en ese puerto, salir sin error
+        logger.info("Babelito ya está ejecutándose en http://%s:%d", config.host, config.port)
+        return 0
     if poller:
         poller.start()
 
