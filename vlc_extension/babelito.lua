@@ -86,13 +86,28 @@ local function http_request(method, path, params)
 
     local chunks = {}
     local guard = 0
-    while guard < 64 do
+    local empty_retries = 0
+    while guard < 128 do
         guard = guard + 1
+        if vlc.net.poll then
+            local p = { [fd] = vlc.net.POLLIN }
+            vlc.net.poll(p)
+        end
         local data = vlc.net.recv(fd, 4096)
-        if not data or #data == 0 then
+        if data and #data > 0 then
+            table.insert(chunks, data)
+            empty_retries = 0
+        elseif #chunks == 0 and empty_retries < 40 then
+            empty_retries = empty_retries + 1
+            if vlc.misc and vlc.misc.mwait and vlc.misc.mdate then
+                vlc.misc.mwait(vlc.misc.mdate() + 25000)
+            else
+                local t0 = os.clock()
+                while os.clock() - t0 < 0.025 do end
+            end
+        else
             break
         end
-        table.insert(chunks, data)
     end
     vlc.net.close(fd)
 

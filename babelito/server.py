@@ -5,6 +5,8 @@ from __future__ import annotations
 import base64
 import json
 import logging
+import socket
+import sys
 import threading
 import time
 import urllib.error
@@ -208,7 +210,15 @@ class BabelitoServer:
                     logger.exception("Error procesando %s", path)
                     self._send_json({"error": str(exc)}, status=500)
 
-        self._httpd = ThreadingHTTPServer((self.host, self.port), Handler)
+        class _ExclusiveHTTPServer(ThreadingHTTPServer):
+            allow_reuse_address = sys.platform != "win32"
+
+            def server_bind(self) -> None:
+                if sys.platform == "win32" and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+                    self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+                super().server_bind()
+
+        self._httpd = _ExclusiveHTTPServer((self.host, self.port), Handler)
         self._httpd.daemon_threads = True
         self.port = self._httpd.server_address[1]
         self._thread = threading.Thread(
